@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKYBRIDGE | International Travel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#17243b}
+header{background:#071b36;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px;color:#fff}
+.logo span{color:#55b8ff}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(90deg,#061a36dd,#0b3158aa),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600') center/cover;color:white;padding:85px 7% 110px}
+.hero h1{font-size:42px;max-width:600px;line-height:1.2}
+.hero p{margin-top:16px;color:#dce9f8;font-size:17px}
+.booking{background:white;margin:-55px auto 45px;position:relative;width:86%;max-width:1100px;padding:28px;border-radius:14px;box-shadow:0 10px 35px #102b491c}
+.booking h2{margin-bottom:20px;color:#09274b}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+label{font-size:13px;font-weight:bold;display:block;margin-bottom:7px}
+input,select{width:100%;padding:14px;border:1px solid #d7e0eb;border-radius:7px;font-size:15px;background:white}
+button{background:#0879d5;color:white;border:0;padding:15px 25px;border-radius:7px;font-weight:bold;font-size:15px;cursor:pointer}
+.search{margin-top:20px;width:100%}
+section{padding:35px 7%}
+section h2{font-size:27px;margin-bottom:12px}
+.sub{color:#64748b;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 20px #102b4910}
+.card img{width:100%;height:160px;object-fit:cover}
+.card div{padding:18px}
+.card p{color:#64748b;margin-top:8px;font-size:14px}
+.notice{background:#e8f3ff;padding:22px;border-radius:10px;color:#16436e;margin:25px 0}
+footer{background:#071b36;color:#cbd5e1;padding:35px 7%;margin-top:35px}
+footer strong{color:white;font-size:20px}
+footer p{margin-top:12px;font-size:13px}
+@media(max-width:650px){
+header{padding:18px 5%}
+nav a{margin-left:8px;font-size:12px}
+.hero{padding:65px 6% 95px}
+.hero h1{font-size:34px}
+.booking{width:92%;padding:20px}
+.fields,.cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SKY<span>BRIDGE</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#flights">Flights</a>
+<a href="#destinations">Destinations</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Your Journey Begins With Skybridge</h1>
+<p>Discover destinations. Explore the world. Travel with confidence.</p>
+</div>
+
+<div class="booking" id="flights">
+<h2>Find Your Flight</h2>
+<form id="flightForm">
+<div class="fields">
+<div>
+<label>Departure City</label>
+<input id="from" placeholder="e.g. New York" required>
+</div>
+<div>
+<label>Destination</label>
+<input id="to" placeholder="e.g. London" required>
+</div>
+<div>
+<label>Departure Date</label>
+<input id="date" type="date" required>
+</div>
+<div>
+<label>Passengers</label>
+<select id="passengers">
+<option>1 Passenger</option>
+<option>2 Passengers</option>
+<option>3 Passengers</option>
+<option>4 Passengers</option>
+<option>5 Passengers</option>
+</select>
+</div>
+</div>
+<button class="search" type="submit">Search Flights</button>
+</form>
+<p id="result" style="margin-top:15px;color:#0879d5"></p>
+</div>
+
+<section id="destinations">
+<h2>Explore the World</h2>
+<p class="sub">Discover some of the world's most popular destinations.</p>
+<div class="cards">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=700" alt="London">
+<div><h3>London, UK</h3><p>Experience history and modern city life.</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700" alt="Paris">
+<div><h3>Paris, France</h3><p>Discover the beauty of the City of Light.</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700" alt="Greece">
+<div><h3>Santorini, Greece</h3><p>Enjoy beautiful views and unforgettable experiences.</p></div>
+</div>
+</div>
+<div class="notice">
+<strong>Welcome to Skybridge</strong>
+<p>This is our first website version. Live airline availability, reservations and secure payment services will be connected before accepting real bookings.</p>
+</div>
+</section>
+
+<footer>
+<strong>SKYBRIDGE</strong>
+<p>Your Gateway to the World.</p>
+<p>International travel and flight booking platform.</p>
+<p>© 2026 Skybridge. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("flightForm").addEventListener("submit",function(e){
+e.preventDefault();
+const from=document.getElementById("from").value;
+const to=document.getElementById("to").value;
+document.getElementById("result").textContent=
+"Search request received: "+from+" to "+to+". Live flight booking will be connected soon.";
+});
+</script>
+
+</body>
+</html>
